@@ -141,5 +141,25 @@
   </footer>
 
 </div>
+<script>
+(function(){
+  try{
+    if(sessionStorage.getItem('beyachad-visit-counted')) return;
+    sessionStorage.setItem('beyachad-visit-counted','1');
+    var anonKey='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJiY3B3ZnNrY29kZXVrZWxmcWZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0OTA0MjgsImV4cCI6MjExNDA2NjQyOH0.1ElTi856qBQ2HwvwnEQL5sAqtwrvDHl6lu4aUz2vJjA';
+    fetch('https://bbcpwfskcodeukelfqfj.supabase.co/rest/v1/page_views',{
+      method:'POST',
+      headers:{
+        'apikey':anonKey,
+        'Authorization':'Bearer '+anonKey,
+        'Content-Type':'application/json',
+        'Prefer':'return=minimal'
+      },
+      body:'{}',
+      keepalive:true
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
